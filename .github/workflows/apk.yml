@@ -1,0 +1,67 @@
+name: APK Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+
+      - name: Installer les dépendances
+        run: pnpm install --frozen-lockfile
+
+      - name: Compiler le jeu
+        run: pnpm build
+        env:
+          DISABLE_SERVICE_WORKER: 'true'
+
+      - name: Noms français des blocs et objets
+        run: node scripts/tggff/fetchFrench.mjs dist/fr_fr.json
+
+      - name: Copier le jeu dans l'application
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          rsync -a --exclude='*.map' dist/ android/app/src/main/assets/www/
+          cp LICENSE android/app/src/main/assets/www/LICENSE.txt
+
+      - name: Fabriquer l'APK
+        run: gradle -p android assembleRelease
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+
+      - name: Renommer l'APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk tggff_off-Craft.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tggff_off-Craft
+          path: tggff_off-Craft.apk
+
+      - name: Publier l'APK dans les Releases
+        run: gh release create "v1.0.${{ github.run_number }}" tggff_off-Craft.apk --target "${{ github.sha }}" --title "tggff_off Craft v1.0.${{ github.run_number }}" --notes "Télécharge tggff_off-Craft.apk sur ton téléphone puis ouvre-le pour l'installer."
+        env:
+          GH_TOKEN: ${{ github.token }}

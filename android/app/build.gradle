@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.tggffoff.craft'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.tggffoff.craft'
+        minSdk 29
+        targetSdk 35
+        versionCode((System.getenv('BUILD_NUMBER') ?: '1') as Integer)
+        versionName "1.0.${System.getenv('BUILD_NUMBER') ?: '0'}"
+    }
+    // Clé fixe : chaque nouvel APK s'installe par-dessus l'ancien sans perdre les mondes.
+    // Elle est publique (dans le dépôt) : ne pas l'utiliser pour publier sur un magasin d'applications.
+    signingConfigs {
+        sideload {
+            storeFile file('sideload.keystore')
+            storePassword 'android'
+            keyAlias 'sideload'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.sideload }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { checkReleaseBuilds false }
+}
+
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }

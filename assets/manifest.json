@@ -1,0 +1,17 @@
+{
+    "name": "tggff_off Craft",
+    "short_name": "tggff_off Craft",
+    "scope": "./",
+    "start_url": "./",
+    "icons": [
+        {
+            "src": "favicon.png",
+            "sizes": "720x720"
+        }
+    ],
+    "background_color": "#100a26",
+    "theme_color": "#100a26",
+    "lang": "fr-FR",
+    "orientation": "landscape",
+    "display": "standalone"
+}
