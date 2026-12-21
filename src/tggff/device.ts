@@ -1,4 +1,5 @@
 /** Comportements propres à l'application Android : manette, bouton retour, sauvegarde, noms français */
+import './theme.css'
 import { activeModalStack, hideCurrentModal, miscUiState, showModal } from '../globalState'
 import { saveServer } from '../flyingSquidUtils'
 import { gamepadUiCursorState } from '../react/GamepadUiCursor'

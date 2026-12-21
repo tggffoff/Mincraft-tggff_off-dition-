@@ -17,6 +17,8 @@ export function translate (text: string): string {
   const key = text.trim()
   if (!key) return text
   const wrap = (value: string) => text.replace(key, () => value)
+  // numéro de version de la bibliothèque d'inventaire : inutile au joueur
+  if (/^INV \d+\.\d+/.test(key)) return ''
   const direct = dictionary[key]
   if (direct !== undefined) return wrap(direct)
   // « Libellé: valeur » et « Libellé... »

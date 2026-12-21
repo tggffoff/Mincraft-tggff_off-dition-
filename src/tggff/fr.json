@@ -307,5 +307,10 @@
  "Blocking": "Direct",
  "Reading player data": "Lecture des données du joueur",
  "play.example.net": "play.exemple.fr",
- "Legacy JS": "Ancien mode"
+ "Legacy JS": "Ancien mode",
+ "Show All": "Tout afficher :",
+ "items": "objets",
+ "item": "objet",
+ "Search items…": "Chercher un objet…",
+ "Search items...": "Chercher un objet…"
 }

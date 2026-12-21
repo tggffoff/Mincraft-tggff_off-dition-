@@ -67,3 +67,6 @@
 .tg-center > .tg-btn { width: min(380px, 70vw); }
 .tg-title { font-size: 1.8em; font-weight: 700; text-shadow: 3px 3px 0 #0d081d; margin: 0; }
 .tg-box { width: min(420px, 80vw); display: flex; flex-direction: column; gap: 10px; background: #1b1238; border: 4px solid #0d081d; padding: 14px; }
+
+/* réglages techniques de la bibliothèque d'inventaire (en anglais, pensés pour ordinateur) */
+.mc-inv-settings-btn { display: none !important; }
