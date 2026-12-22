@@ -3,6 +3,7 @@ import './worldgen/datapack'
 import './worldgen/gamedata'
 import { createWorldgenWorker } from './worldgen/workerFactory'
 import { currentDeviceInfo, lowMemoryWorldgenWorkers } from './worldgen/lowMemoryDevice'
+import { installPhysics } from './tggff/physics'
 
 const { createMCServer } = require('flying-squid/dist')
 
@@ -35,6 +36,10 @@ export const startLocalServer = (serverOptions) => {
   const passOptions = { ...withWorldgenWorkers(serverOptions), Server: LocalServer }
   const server: NonNullable<typeof localServer> = createMCServer(passOptions)
   server.formatMessage = (message) => `[server] ${message}`
+  // TNT, feu, sable qui tombe, eau qui coule... (tggff_off édition)
+  const installTggffPhysics = () => installPhysics(server)
+  if ((server as any).pluginsReady) installTggffPhysics()
+  else server.once('pluginsReady', installTggffPhysics)
   server.options = passOptions
   //@ts-expect-error todo remove
   server.looseProtocolMode = true

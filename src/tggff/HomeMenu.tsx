@@ -28,7 +28,7 @@ export default () => {
       <Avatar />
       <button type='button' className='tg-btn tg-dark' onClick={() => { setName(localUsername); setEditing(true) }}>✎ {localUsername}</button>
     </div>
-    <div className='tg-version'>v1.0<br />Basé sur minecraft-web-client (MIT)<br />Non affilié à Mojang ni Microsoft</div>
+    <div className='tg-version'>v2.0</div>
     {editing && <div className='tg-layer tg-overlay tg-center' style={{ transform: 'none', justifyContent: 'flex-start', paddingTop: 16 }}>
       <form className='tg-box' onSubmit={e => { e.preventDefault(); if (valid) { options.localUsername = name; setEditing(false) } }}>
         <label className='tg-field'>Ton pseudo (3 à 16 lettres, chiffres ou _)

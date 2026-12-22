@@ -10,9 +10,11 @@ import { detectGpuRenderer, isWeakMobileGpu } from 'minecraft-renderer/src/graph
  * distance 2 had 2 per minute (3 % of seconds) at 56 FPS. Players who set a render distance keep theirs.
  */
 const lowEndDevice = isWeakMobileGpu(detectGpuRenderer())
+/** tggff_off édition : téléphone moyen de gamme = moins de 8 cœurs ou GPU faible (on joue uniquement sur mobile) */
+const modestPhone = lowEndDevice || (typeof navigator !== 'undefined' && (navigator.hardwareConcurrency ?? 4) < 8)
 
 export const defaultOptions = {
-  renderDistance: lowEndDevice ? 2 : 3,
+  renderDistance: modestPhone ? 2 : 3,
   closeConfirmation: false,
   autoFullScreen: false,
   mouseRawInput: true,
@@ -38,6 +40,8 @@ export const defaultOptions = {
   touchButtonsPosition: 12,
   touchControlsPositions: getDefaultTouchControlsPositions(),
   touchControlsSize: getTouchControlsSize(),
+  /** tggff_off édition : petite vibration quand on touche un bouton ou qu'on est blessé */
+  touchVibration: true,
   touchMovementType: 'modern' as 'modern' | 'classic',
   touchInteractionType: 'classic' as 'classic' | 'buttons',
   /** @unstable */
@@ -47,6 +51,18 @@ export const defaultOptions = {
   unimplementedContainers: false,
   ...RENDERER_DEFAULT_OPTIONS,
   renderDebug: 'none' as 'none' | 'basic' | 'advanced',
+  // --- réglages anti-lag tggff_off édition (le joueur peut tout remettre dans Paramètres > Rendu) ---
+  sunShadows: 'off' as 'off' | 'normal' | 'soft',
+  colorGrading: 'off' as 'off' | 'warm' | 'cinematic' | 'vivid',
+  rendererWorldPerformance: (modestPhone ? 'low-energy' : 'normal') as 'low-energy' | 'normal' | 'maximum',
+  wavingGrass: false,
+  animatedTextures: 'basic' as 'off' | 'basic' | 'smooth',
+  chunkFadeMs: 0,
+  cloudsRendering: !modestPhone,
+  frameLimit: 60 as number | false,
+  renderResolution: (modestPhone ? '1x' : '1.5x') as 'auto' | 'native' | '2x' | '1.5x' | '1x',
+  autoSmoothness: true,
+  backgroundRendering: '5fps' as 'full' | '20fps' | '5fps',
   /** keeping the frame for screenshots (F2) costs GPU work; iPhones and iPads skip it by default (Render > Advanced: Screenshot Buffer) */
   preserveDrawingBuffer: false,
   enabledResourcepack: null as string | null,
@@ -162,11 +178,11 @@ function getDefaultTouchControlsPositions () {
 
 function getTouchControlsSize () {
   return {
-    joystick: 55,
-    action: 36,
-    break: 36,
-    jump: 36,
-    sneak: 36,
+    joystick: 60,
+    action: 40,
+    break: 40,
+    jump: 40,
+    sneak: 38,
   }
 }
 

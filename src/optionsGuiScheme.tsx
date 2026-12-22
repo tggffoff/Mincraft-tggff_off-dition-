@@ -539,6 +539,7 @@ export const settingsTabs: SettingsTab[] = [
       { section: 'Touch' },
       { option: 'touchMovementType', text: 'Movement Controls' },
       { option: 'touchInteractionType', text: 'Interaction Controls' },
+      { option: 'touchVibration', text: 'Touch Vibration' },
       custom('Touch Buttons Layout', () => <TouchLayoutRow />, 'touch buttons setup position size'),
       { option: 'alwaysShowMobileControls', text: 'Always Show Touch Controls', disableIf: ['forceDisableTouchControls', true] },
     ],

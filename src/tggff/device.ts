@@ -3,6 +3,7 @@ import './theme.css'
 import { activeModalStack, hideCurrentModal, miscUiState, showModal } from '../globalState'
 import { saveServer } from '../flyingSquidUtils'
 import { gamepadUiCursorState } from '../react/GamepadUiCursor'
+import { options } from '../optionsStorage'
 
 // #region Manette : la croix directionnelle saute de bouton en bouton dans les menus (stick = curseur, A = valider, B = retour)
 const directions: Record<string, [number, number]> = { Up: [0, -1], Down: [0, 1], Left: [-1, 0], Right: [1, 0] }
@@ -114,5 +115,31 @@ void fetch('./fr_fr.json').then(async r => (r.ok ? r.json() : null)).then(json =
 customEvents.on('mineflayerBotCreated', () => {
   applyFrench()
   bot.once('inject_allowed', applyFrench)
+})
+// #endregion
+
+// #region Confort mobile : sauvegarde en quittant, vibrations, pas de menu/zoom parasite
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && miscUiState.gameLoaded && localServer) void saveServer(true)
+})
+window.addEventListener('pagehide', () => {
+  if (miscUiState.gameLoaded && localServer) void saveServer(true)
+})
+
+const vibrate = (ms: number | number[]) => {
+  try {
+    if (options.touchVibration !== false) navigator.vibrate?.(ms)
+  } catch {}
+}
+document.addEventListener('touchstart', e => {
+  const t = e.target as HTMLElement | null
+  if (t?.closest?.('button:not(:disabled), [role="button"], .tg-btn, [class*="touch"], [class*="movement_joystick"]')) vibrate(8)
+}, { capture: true, passive: true })
+customEvents.on('mineflayerBotCreated', () => {
+  let last = 20
+  bot.on('health', () => {
+    if (bot.health < last) vibrate(bot.health <= 0 ? [60, 40, 120] : 35)
+    last = bot.health
+  })
 })
 // #endregion
